@@ -1,26 +1,181 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ivory: #f6f2ec;
+  --color-paper: #ede6dc;
+  --color-sand: #ddd3c5;
+  --color-line: #d6ccbe;
+  --color-stone: #75695c;
+  --color-umber: #4a4038;
+  --color-ink: #1c1a17;
+  --color-clay: #9a6a4c;
+  --color-clay-dark: #7d523a;
+
+  /* Homepage cinematic palette */
+  --color-night: #120f0b;
+  --color-gold: #d9ab52;
+  --color-gold-soft: #ecc97f;
+
+  --font-serif: var(--font-display), "Times New Roman", serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "kern";
+}
+
+::selection {
+  background: var(--color-clay);
+  color: var(--color-ivory);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 3px;
+}
+
+/* Small uppercase label used across the site */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 4rem;
+  }
+}
+
+/* Underline link that draws in on hover */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s var(--ease-soft);
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Scroll reveal (toggled by <Reveal />) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s var(--ease-soft),
+    transform 0.9s var(--ease-soft);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.animate-slow-zoom {
+  animation: slow-zoom 9s var(--ease-soft) forwards;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: fade-up 1s var(--ease-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-slow-zoom,
+  .animate-fade-up {
+    animation: none;
+  }
+}
+
+/* Dark, gold-accented theme used by every public page.
+   Remaps the base palette so shared utilities (bg-ivory, text-ink, …)
+   render in the homepage's cinematic colours. */
+.theme-dark {
+  --color-ivory: #120f0b;
+  --color-paper: #1d1813;
+  --color-sand: #3a3024;
+  --color-line: rgb(236 201 127 / 0.16);
+  --color-stone: #a89b8a;
+  --color-umber: #d6cabb;
+  --color-ink: #f3ece2;
+  --color-clay: #d9ab52;
+  --color-clay-dark: #ecc97f;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  color-scheme: dark;
+}
+
+.theme-dark ::selection {
+  background: #d9ab52;
+  color: #120f0b;
+}
+
+/* Gold outline button shared across the public site */
+@utility btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 3px;
+  padding: 0.85rem 1.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold-soft);
+  transition: background-color 0.3s, color 0.3s;
+  &:hover {
+    background: var(--color-gold);
+    color: var(--color-night);
+  }
 }
